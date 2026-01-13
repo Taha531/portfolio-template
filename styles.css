@@ -1,7 +1,38 @@
+/************* RESET *************/
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+nav ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/************* BASE *************/
 body {
   font-family: "Segoe UI", Georgia, serif;
-  color: #222;
   background: #1f2933;
+  color: #f1f5f9;
 }
 
 h1,
@@ -9,39 +40,68 @@ h2,
 h3,
 h4,
 nav {
-  font-family: "Arial", sans-serif;
+  font-family: Arial, sans-serif;
   font-weight: bold;
 }
 
-.primary {
-  background: #e5e7eb;
-}
-
-.secondary {
-  background: #f9fafb;
+p {
+  line-height: 1.6;
 }
 
 a {
   color: #2563eb;
 }
 
-#mainnav ul li a {
-  color: #2563eb;
-  border-left: 2px solid #2563eb;
+/************* COLORS *************/
+.primary {
+  background: #e5e7eb;
+  color: #111;
 }
 
-footer {
-  background: #e5e7eb;
+.secondary {
+  background: #f9fafb;
+  color: #111;
+}
+
+/************* HEADER *************/
+header {
+  padding: 20px;
 }
 
 header .wrapper {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
 }
 
+/* Logo + Name */
 .logo-container {
   display: flex;
   align-items: center;
+  gap: 15px;
+}
+
+/* NAVIGATION */
+#mainnav ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+#mainnav ul li a {
+  font-size: 18px;
+  color: #2563eb;
+}
+
+/************* WORK SECTION *************/
+#work {
+  background: #ffffff;
+  color: #111;
+  padding: 20px;
+}
+
+#work h2 {
+  margin-bottom: 30px;
 }
 
 /* Featured Project */
@@ -59,26 +119,55 @@ header .wrapper {
   flex: 1;
 }
 
-#work h2 {
-  margin-bottom: 30px;
+/* Projects grid */
+.projects {
+  margin-top: 40px;
 }
 
+/************* ABOUT + CONTACT *************/
+#about-contact {
+  padding: 20px;
+}
+
+#about-contact .wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Contact card */
+#about-contact article:last-of-type {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/************* FOOTER *************/
+footer {
+  background: #e5e7eb;
+  padding: 20px;
+  color: #111;
+  text-align: center;
+}
+
+/************* DESKTOP *************/
 @media only screen and (min-width: 768px) {
-  header .wrapper {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  #mainnav {
-    margin-bottom: 0;
-  }
-
-  #mainnav ul {
-    justify-content: flex-end;
-  }
-
+  /* Featured project side by side */
   .featured {
     flex-direction: row;
+  }
+
+  /* About + Contact layout */
+  #about-contact .wrapper {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  #about-contact article:first-of-type {
+    flex: 2;
+  }
+
+  #about-contact article:last-of-type {
+    flex: 1;
   }
 }
