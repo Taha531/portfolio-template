@@ -33,3 +33,52 @@ a {
 footer {
   background: #e5e7eb;
 }
+
+header .wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+/* Featured Project */
+.featured {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.featured article:first-child {
+  flex: 1.2;
+}
+
+.featured article:last-child {
+  flex: 1;
+}
+
+#work h2 {
+  margin-bottom: 30px;
+}
+
+@media only screen and (min-width: 768px) {
+  header .wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #mainnav {
+    margin-bottom: 0;
+  }
+
+  #mainnav ul {
+    justify-content: flex-end;
+  }
+
+  .featured {
+    flex-direction: row;
+  }
+}
